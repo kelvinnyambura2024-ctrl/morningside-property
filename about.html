@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - Journey HUb</title>
+  <style>
+    :root {
+      --brand-green: #276b31;
+      --soft-green: #eaf4ea;
+      --dark-gray: #111111;
+      --light-gray: #f7f7f7;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--dark-gray);
+      background: var(--light-gray);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+    header.site-header {
+      background: var(--white);
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--brand-green);
+    }
+
+    .navbar {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .navbar a {
+      color: var(--dark-gray);
+      transition: color 0.2s ease;
+    }
+
+    .navbar a:hover {
+      color: var(--brand-green);
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(39, 107, 49, 0.95), rgba(39, 107, 49, 0.65)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80")
+          center/cover no-repeat;
+      color: var(--white);
+      padding: 70px 0;
+      margin-bottom: 30px;
+      border-radius: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    section {
+      background: var(--white);
+      padding: 32px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    section h2 {
+      color: var(--brand-green);
+      margin-bottom: 14px;
+      font-size: 1.75rem;
+    }
+
+    section p {
+      margin-bottom: 14px;
+      color: #333;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .section-grid img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    .feature-box {
+      background: var(--soft-green);
+      border-left: 5px solid var(--brand-green);
+      padding: 18px 20px;
+      border-radius: 12px;
+    }
+
+    .feature-box h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    footer.site-footer {
+      background: var(--dark-gray);
+      color: var(--white);
+      padding: 22px 0;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .footer-contact {
+      text-align: right;
+    }
+
+    @media (max-width: 800px) {
+      .section-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .site-header .container,
+      footer .container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-contact {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .navbar {
+        gap: 12px;
+      }
+
+      section {
+        padding: 24px;
+      }
+
+      .hero {
+        padding: 54px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">Journey </div>
+      <nav class="navbar">
+        <a href="#">about us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>About Us</h1>
+      <p>
+        We are a team of students who created this tourism website to celebrate Kenya's natural beauty, wildlife, and cultural heritage.
+      </p>
+    </section>
+
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <div class="section-grid">
+        <div>
+          <p>
+            This website was created by a group of students to promote tourism, share travel inspiration, and highlight unforgettable experiences in Kenya.
+          </p>
+          <p>
+            Our project brings together storytelling, destination guides, and local insights designed for students, travelers, and tourism enthusiasts.
+          </p>
+        </div>
+
+        <img
+          src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80"
+          alt="Tourism destination"
+        />
+      </div>
+    </section>
+
+    <section id="purpose">
+      <h2>Purpose of the Website</h2>
+      <p>
+        The website provides up-to-date information about tourist destinations, attractions, and travel experiences across Kenya. It is designed to help visitors plan trips, discover wildlife, and learn about local culture.
+      </p>
+      <div class="feature-box">
+        <h3>Our focus</h3>
+        <p>
+          Share destination highlights, travel tips, beautiful sights, and authentic experiences that make Kenya a world-class tourism destination.
+        </p>
+      </div>
+    </section>
+
+    <section id="mission-vision">
+      <h2>Mission and Vision</h2>
+      <p>
+        <strong>Mission:</strong> Inspire and inform travelers.
+      </p>
+      <p>
+        <strong>Vision:</strong> Become a trusted tourism platform.
+      </p>
+      <p>
+        Through simple design, clear content, and helpful guidance, we aim to support visitors in making memorable travel decisions.
+      </p>
+    </section>
+
+    <section id="history">
+      <h2>Brief History of Tourism in Kenya</h2>
+      <p>
+        Kenya is known for its spectacular wildlife, rich national parks, and vibrant cultural heritage. Tourism in Kenya has grown around iconic places such as Maasai Mara, Amboseli, Tsavo, and Lake Nakuru.
+      </p>
+      <p>
+        Visitors come to experience safari adventures, witness the great migration, and connect with community traditions that celebrate the nation’s natural and cultural treasures.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morningside Property & Tour Guide Agency | Luxury Real Estate & Safaris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --primary-navy: #0A192F;
+            --primary-light-navy: #172A45;
+            --accent-gold: #C5A880;
+            --accent-gold-hover: #E5C494;
+            --text-dark: #222222;
+            --text-muted: #555555;
+            --bg-light: #F8F9FA;
+            --bg-white: #FFFFFF;
+            --bg-silver: #EBF0F5;
+            --shadow-sm: 0 4px 6px rgba(10, 25, 47, 0.05);
+            --shadow-md: 0 10px 30px rgba(10, 25, 47, 0.08);
+            --shadow-lg: 0 20px 40px rgba(10, 25, 47, 0.15);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-display: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --border-radius: 8px;
+        }
+
+        /* --- CSS RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* --- REUSABLE UTILITIES --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 7rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            border-color: var(--bg-white);
+            color: var(--bg-white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-white);
+            color: var(--primary-navy);
+            transform: translateY(-3px);
+        }
+
+        .btn-navy {
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+        }
+
+        .btn-navy:hover {
+            background-color: var(--primary-light-navy);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* --- NAVIGATION BAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--bg-white);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--bg-silver);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hidden mobile toggle trick using pure CSS */
+        .nav-toggle {
+            display: none;
+        }
+
+        .nav-toggle-label {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-toggle-label span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--bg-white);
+            transition: var(--transition);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            background: linear-gradient(rgba(10, 25, 47, 0.75), rgba(10, 25, 47, 0.85)), 
+                        url('image11.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--bg-white);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding: 0 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--bg-white);
+        }
+
+        .hero .slogan {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            color: var(--bg-silver);
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        /* --- PROPERTY SHOWCASE --- */
+        .properties-section {
+            background-color: var(--bg-light);
+        }
+
+        .property-row {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 8rem;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .property-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .property-row:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .property-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .property-image {
+            flex: 1;
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .property-row:hover .property-image img {
+            transform: scale(1.05);
+        }
+
+        .property-details {
+            flex: 1;
+            padding: 3.5rem;
+        }
+
+        .property-meta {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-details h3 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            color: var(--primary-navy);
+            margin-bottom: 1.5rem;
+        }
+
+        .property-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            text-align: justify;
+        }
+
+        .property-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .feature-item::before {
+            content: "✓";
+            color: var(--accent-gold);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+
+        /* --- TOUR GUIDE SECTION --- */
+        .tour-section {
+            background: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.95)), 
+                        url('image14.jpg') no-repeat center center/cover;
+            color: var(--bg-white);
+        }
+
+        .tour-section .section-header h2 {
+            color: var(--bg-white);
+        }
+
+        .tour-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .tour-card {
+            background-color: rgba(23, 42, 69, 0.6);
+            border: 1px solid rgba(197, 168, 128, 0.2);
+            padding: 2.5rem 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .tour-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            background-color: var(--primary-light-navy);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tour-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .tour-card p {
+            font-size: 0.9rem;
+            color: var(--bg-silver);
+            font-weight: 300;
+        }
+
+        .tour-cta-wrapper {
+            text-align: center;
+        }
+
+        /* --- WHY CHOOSE US SECTION --- */
+        .why-section {
+            background-color: var(--bg-white);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .why-card {
+            background-color: var(--bg-light);
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border-top: 3px solid transparent;
+        }
+
+        .why-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-top-color: var(--accent-gold);
+            background-color: var(--bg-white);
+        }
+
+        .why-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .why-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials-section {
+            background-color: var(--bg-silver);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-white);
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "“";
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            font-size: 5rem;
+            color: rgba(197, 168, 128, 0.2);
+            font-family: var(--font-display);
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--primary-navy);
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .author-role {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-top: 0.2rem;
+            font-weight: 500;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background-color: var(--bg-light);
+        }
+
+        .contact-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--bg-white);
+            padding: 4.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+            color: var(--primary-navy);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            padding: 0.9rem 1.2rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            border: 1px solid rgba(10, 25, 47, 0.1);
+            background-color: var(--bg-light);
+            border-radius: var(--border-radius);
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background-color: var(--bg-white);
+            box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .contact-form .btn {
+            grid-column: span 2;
+            justify-self: center;
+            padding: 1rem 3rem;
+            margin-top: 1rem;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            padding: 5rem 0 2rem 0;
+            border-top: 3px solid var(--accent-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h5 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .footer-about .logo {
+            margin-bottom: 1.2rem;
+            display: inline-block;
+        }
+
+        .footer-about p {
+            color: var(--bg-silver);
+            font-size: 0.9rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--bg-silver);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            font-size: 0.9rem;
+            color: var(--bg-silver);
+            margin-bottom: 0.8rem;
+            font-weight: 300;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-light-navy);
+            border-radius: 50%;
+            border: 1px solid rgba(197, 168, 128, 0.3);
+            color: var(--bg-silver);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(235, 240, 245, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(235, 240, 245, 0.6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 1024px) {
+            .property-row {
+                gap: 2rem;
+            }
+            .property-details {
+                padding: 2.5rem;
+            }
+            .tour-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .why-grid, .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Responsive Navigation Drawer via CSS Hack */
+            .nav-toggle-label {
+            display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-navy);
+                flex-direction: column;
+                gap: 0;
+                text-align: center;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+                border-bottom: 0 solid rgba(197, 168, 128, 0.2);
+            }
+
+            .nav-links li {
+                border-bottom: 1px solid rgba(235, 240, 245, 0.05);
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1.5rem 0;
+            }
+
+            .nav-toggle:checked ~ .nav-links {
+                max-height: 400px;
+                border-bottom-width: 1px;
+            }
+
+            /* Main Layout Adjustments */
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero .slogan {
+                font-size: 1.1rem;
+            }
+
+            .property-row, .property-row.reverse {
+                flex-direction: column;
+                margin-bottom: 5rem;
+            }
+
+            .property-image {
+                width: 100%;
+                min-height: 350px;
+            }
+
+            .contact-wrapper {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .contact-form .btn {
+                grid-column: span 1;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-padding {
+                padding: 5rem 0;
+            }
+            .hero-btns {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .property-features {
+                grid-template-columns: 1fr;
+            }
+            .tour-grid, .why-grid, .testimonials-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">MORNINGSIDE<span>.</span></a>
+            
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#tours">Tour Guide</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>MORNINGSIDE PROPERTY & TOUR GUIDE AGENCY</h1>
+            <div class="slogan">Luxury Living & Elite Expeditions</div>
+            <p>Discover premier real estate investments across Kenya's most coveted destinations and experience breathtaking, bespoke safaris engineered for the discerning traveler. Secure your legacy with high-yielding parcels or cross paths with heritage landscapes through our elite guided tours.</p>
+            <div class="hero-btns">
+                <a href="#properties" class="btn btn-gold">Explore Properties</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="properties" class="properties-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Premium Portfolio</h2>
+                <p>An elite selection of prime, high-appreciation land holdings meticulously vetted for institutional, commercial, and luxury residential development.</p>
+            </div>
+
+            <div class="property-row">
+                <div class="property-image">
+                    <img src="image11.jpg" alt="Juja Park Portfolio Showcase">
+                </div>
+                <div class="property-details">
+                    <div class="property-meta">Exclusive Listing</div>
+                    <h3>Juja Park</h3>
+                    <p class="property-description">
+                        Positioned in the rapidly expanding economic hub of Kiambu County, Juja Park represents an unrivaled real estate masterplan optimized for visionary developers. This prime property offers an incredible interface with key transit corridors, combining unparalleled infrastructural convenience with the peace of a gated, prestigious suburban settlement. Perfectly level and masterfully planned, it guarantees rapid asset value increase driven by the ongoing development of educational, corporate, and leisure complexes nearby. Investing in Juja Park secures a prominent foundation in a region known for its strong commercial yields and exceptional residential appeal.
+                    </p>
+                    <div class="property-features">
+                        <div class="feature-item">Ready title deeds</div>
+                        <div class="feature-item">Excellent road access</div>
+                        <div class="feature-item">Scenic environment</div>
+                        <div class="feature-item">Water availability</div>
+                        <div class="feature-item">Electricity nearby</div>
+                        <div class="feature-item">High investment potential</div>
+                        <div class="feature-item">Flexible payment plans</div>
+                        <div class="feature-item">Fast appreciation</div>
+                    </div>
+                    <a href="#contact" class="btn btn-navy">Book Site Visit</a>
+                </div>
+            </div>
+
+            <div class="property-row reverse">
+                <div class="property-image">
+                    <img src="image12.jpg" alt="Rongai Plains Portfolio Showcase">
+                </div>
+                <div class="property-details">
+                    <div class="property-meta">Exclusive Listing</div>
+                    <h3>Rongai Plains</h3>
+                    <p class="property-description">
+                        Embrace the spectacular fusion of majestic natural topography and modern accessibility at Rongai Plains. Located within viewing distance of the iconic skyline, this strategic location offers expansive views and cool breeze, making it an ideal backdrop for custom luxury estates or premium multi-family projects. The property benefits from its closeness to reliable civic amenities while ensuring absolute privacy and security within an pristine environmental sanctuary. Its fertile soil conditions and generous plot profiles present endless possibilities for high-end structural architecture and integrated green spaces.
+                    </p>
+                    <div class="property-features">
+                        <div class="feature-item">Ready title deeds</div>
+                        <div class="feature-item">Excellent road access</div>
+                        <div class="feature-item">Scenic environment</div>
+                        <div class="feature-item">Water availability</div>
+                        <div class="feature-item">High investment potential</div>
+                        <div class="feature-item">Flexible payment plans</div>
+                        <div class="feature-item">Fast appreciation</div>
+                        <div class="feature-item">Suitable for residential & commercial</div>
+                    </div>
+                    <a href="#contact" class="btn btn-navy">Book Site Visit</a>
+                </div>
+            </div>
+
+            <div class="property-row">
+                <div class="property-image">
+                    <img src="image13.jpg" alt="Thika MTs Portfolio Showcase">
+                </div>
+                <div class="property-details">
+                    <div class="property-meta">Exclusive Listing</div>
+                    <h3>Thika MTs</h3>
+                    <p class="property-description">
+                        Nestled among scenic hills, Thika MTs features rich land parcels customized for premium agricultural estates, luxury eco-lodges, or exclusive country homes. This geographic gem provides clean mountain air and excellent water security, placing it at the top of luxury rural real estate options. Its rich volcanic soil ensures great landscaping options, while its practical proximity to major highways allows easy commutes to corporate urban centers. Secure your piece of this scenic countryside paradise, where fast equity growth is backed by premium agricultural and tourism value.
+                    </p>
+                    <div class="property-features">
+                        <div class="feature-item">Ready title deeds</div>
+                        <div class="feature-item">Excellent road access</div>
+                        <div class="feature-item">Scenic environment</div>
+                        <div class="feature-item">Water availability</div>
+                        <div class="feature-item">Electricity nearby</div>
+                        <div class="feature-item">High investment potential</div>
+                        <div class="feature-item">Flexible payment plans</div>
+                        <div class="feature-item">Suitable for residential & commercial</div>
+                    </div>
+                    <a href="#contact" class="btn btn-navy">Book Site Visit</a>
+                </div>
+            </div>
+
+           <div class="property-row reverse">
+                <div class="property-image">
+                    <img src="image14.jpg" alt="Suswa Plains Portfolio Showcase">
+                </div>
+                <div class="property-details">
+                    <div class="property-meta">Exclusive Listing</div>
+                    <h3>Suswa Plains</h3>
+                    <p class="property-description">
+                        Unlock the vast potential of the Great Rift Valley with Suswa Plains, a stunning landscape designed for major hospitality ventures, renewable energy projects, or unique vacation homes. Characterized by spectacular geological backdrops and dramatic tourist appeal, this high-yield destination capitalizes on the growing global demand for experiential travel and off-grid luxury escapes. The property offers reliable transport connections and clean ownership history, offering institutional buyers a smooth transition from project planning to actual construction.
+                    </p>
+                    <div class="property-features">
+                        <div class="feature-item">Ready title deeds</div>
+                        <div class="feature-item">Excellent road access</div>
+                        <div class="feature-item">Scenic environment</div>
+                        <div class="feature-item">High investment potential</div>
+                        <div class="feature-item">Flexible payment plans</div>
+                        <div class="feature-item">Fast appreciation</div>
+                        <div class="feature-item">Suitable for residential & commercial</div>
+                    </div>
+                    <a href="#contact" class="btn btn-navy">Book Site Visit</a>
+                </div>
+            </div>
+
+            <div class="property-row">
+                <div class="property-image">
+                    <img src="image15.jpg" alt="Sahara Park Portfolio Showcase">
+                </div>
+                <div class="property-details">
+                    <div class="property-meta">Exclusive Listing</div>
+                    <h3>Sahara Park</h3>
+                    <p class="property-description">
+                        Sahara Park presents a uniquely tailored investment environment ideal for gated community developments, institutional campuses, or large logistics centers. This expansive master-planned location features wide avenues, premium utility connections, and smart zoning structures built to maximize commercial value and minimize future maintenance costs. Its strategic location serves as a central hub, perfectly balancing easy urban access with peaceful, spacious community design. Partner with Morningside to secure early-stage positioning in this exceptional destination.
+                    </p>
+                    <div class="property-features">
+                        <div class="feature-item">Ready title deeds</div>
+                        <div class="feature-item">Excellent road access</div>
+                        <div class="feature-item">Water availability</div>
+                        <div class="feature-item">Electricity nearby</div>
+                        <div class="feature-item">High investment potential</div>
+                        <div class="feature-item">Flexible payment plans</div>
+                        <div class="feature-item">Fast appreciation</div>
+                        <div class="feature-item">Suitable for residential & commercial</div>
+                    </div>
+                    <a href="#contact" class="btn btn-navy">Book Site Visit</a>
+                </div>
+            </div>
+
+            <div class="property-row reverse">
+                <div class="property-image">
+                    <img src="image17.jpg" alt="Serena Place Portfolio Showcase">
+                </div>
+                <div class="property-details">
+                    <div class="property-meta">Exclusive Listing</div>
+                    <h3>Serena Place</h3>
+                    <p class="property-description">
+                        Serena Place is the gold standard of high-end urban-suburban living, crafted exclusively for elite executive residences and premium boutique commercial spaces. This highly sought-after neighborhood boasts custom modern infrastructure, well-maintained access roads, and top-tier security networks, satisfying the demands of premium property investors. Enjoy immediate access to luxury retail destinations, elite private academies, and prestigious golf clubs, all while enjoying the peace of your own meticulously manicured private estate.
+                    </p>
+                    <div class="property-features">
+                        <div class="feature-item">Ready title deeds</div>
+                        <div class="feature-item">Excellent road access</div>
+                        <div class="feature-item">Scenic environment</div>
+                        <div class="feature-item">Water availability</div>
+                        <div class="feature-item">Electricity nearby</div>
+                        <div class="feature-item">High investment potential</div>
+                        <div class="feature-item">Flexible payment plans</div>
+                        <div class="feature-item">Fast appreciation</div>
+                    </div>
+                    <a href="#contact" class="btn btn-navy">Book Site Visit</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="tours" class="tour-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Elite Expedition Services</h2>
+                <p>Curated luxury travel experiences across East Africa's most breathtaking wilderness, historic landmarks, and exclusive private conservancies.</p>
+            </div>
+
+            <div class="tour-grid">
+                <div class="tour-card">
+                    <h4>National Parks</h4>
+                    <p>Immersive, five-star tracking expeditions through world-renowned game reserves and luxury savannah lodges.</p>
+                </div>
+                <div class="tour-card">
+                    <h4>Mountains</h4>
+                    <p>Expertly guided mountaineering alpine treks featuring elite logistics, equipment, and mountain side services.</p>
+                </div>
+                <div class="tour-card">
+                    <h4>Scenic Landscapes</h4>
+                    <p>Breathtaking helicopter journeys and photographic safaris across the dramatic Great Rift Valley contours.</p>
+                </div>
+                <div class="tour-card">
+                    <h4>Wildlife Experiences</h4>
+                    <p>Exclusive close-up viewing experiences with legendary African wildlife species, led by professional naturalists.</p>
+                </div>
+                <div class="tour-card">
+                    <h4>Cultural Experiences</h4>
+                    <p>Respectful, authentic connections with regional heritage communities, celebrating ancient tribal traditions.</p>
+                </div>
+                <div class="tour-card">
+                    <h4>Private Guided Tours</h4>
+                    <p>Completely personalized travel schedules with private luxury vehicles and dedicated personal guides.</p>
+                </div>
+                <div class="tour-card">
+                    <h4>Corporate Tours</h4>
+                    <p>Sophisticated corporate retreats, team-building excursions, and elite networking events in natural settings.</p>
+                </div>
+                <div class="tour-card">
+                    <h4>Family Adventures</h4>
+                    <p>Multi-generational itineraries combining family-oriented educational safety with luxury comfort.</p>
+                </div>
+            </div>
+
+            <div class="tour-cta-wrapper">
+                <a href="#contact" class="btn btn-gold">Plan Your Tour</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="why-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Morningside Distinction</h2>
+                <p>Why international investors and luxury travelers consistently choose our boutique firm to manage their portfolios and travel itineraries.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <h4>Trusted Professionals</h4>
+                    <p>Our multidisciplinary advisory panel brings decades of combined real estate expertise, corporate governance, and luxury hospitality experience.</p>
+                </div>
+                <div class="why-card">
+                    <h4>Genuine Title Deeds</h4>
+                    <p>We implement a strict legal validation process, guaranteeing all land deeds are fully authenticated for seamless property transactions.</p>
+                </div>
+                <div class="why-card">
+                    <h4>Prime Locations</h4>
+                    <p>We exclusively acquire properties inside high-growth areas, maximizing strong capital gains and commercial rental yields.</p>
+                </div>
+                <div class="why-card">
+                    <h4>Flexible Payment Plans</h4>
+                    <p>We provide tailored financial structures, structured installment programs, and custom institutional funding solutions.</p>
+                </div>
+                <div class="why-card">
+                    <h4>Expert Investment Advice</h4>
+                    <p>Receive comprehensive asset analysis, market valuation reports, and long-term portfolio growth consulting.</p>
+                </div>
+                <div class="why-card">
+                    <h4>Customer Satisfaction</h4>
+                    <p>Our premium concierge support guarantees exceptional personal attention from initial consultation to final asset handover.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Client Testimonials</h2>
+                <p>True feedback from prominent corporate leaders, international investors, and families who trust our elite services.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Morningside changed how we approach property investment. Their transparency regarding title deeds at Juja Park gave us the confidence to secure multiple acres. A truly professional team."</p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Dr. Abdi Ibrahim</span>
+                        <span class="author-role">Managing Director, Horizon Capital</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The private safari curated by Morningside was spectacular. Every detail, from the luxury aviation transport to the private bush dinners, was flawless. It was a perfect family adventure."</p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Elena Rostova</span>
+                        <span class="author-role">International Wealth Investor</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Acquiring prime land at Serena Place was completely seamless. Their structured payment plans aligned perfectly with our corporate capital deployment schedule. Highly recommended."</p>
+                    <div class="testimonial-author">
+                        <span class="author-name">Patrick Mwangi</span>
+                        <span class="author-role">CEO, Apex Development Group</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Consult Our Advisory Team</h2>
+                <p>Contact our private concierge service today to secure real estate bookings or customize an unforgettable African safari experience.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <form action="https://kelvin-jkuat.app.n8n.cloud/webhook/71d39694-8047-4004-934c-e4da4fe69ac7" method="POST" class="contact-form" 
+</div>
+                    
+<!-- Full Name -->
+<div class="form-group">
+    <label for="name">Full Name</label>
+    <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Enter your full name"
+        required>
+</div>
+
+<!-- Email Address -->
+<div class="form-group">
+    <label for="email">Email Address</label>
+    <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="example@email.com"
+        required>
+</div>
+
+<!-- Message -->
+<div class="form-group">
+    <label for="message">Message</label>
+    <textarea
+        id="message"
+        name="message"
+        rows="5"
+        placeholder="Tell us about your property requirements or ask any questions..."
+        required></textarea>
+</div>
+                        <!-- Budget -->
+                    <div class="form-group">  
+                     <label for="budget">Estimated Budget (KES)</label>
+                    <input type="number" id="budget" name="budget" placeholder="e.g. 9000000" required>
+                    </div>
+
+                    <!-- Plot Size -->
+                    <div class="form-group">
+                    <label for="plot_size">Preferred Plot Size</label>
+                    <select id="plot_size" name="plot_size" required>
+                    <option value="">Select Plot Size</option>
+                    <option value="50x100">50 x 100</option>
+                    <option value="40x80">40 x 80</option>
+                    <option value="1/8 Acre">1/8 Acre</option>
+                    <option value="1/4 Acre">1/4 Acre</option>
+                    <option value="1/2 Acre">1/2 Acre</option>
+                    <option value="1 Acre">1 Acre</option>
+                    <option value="Custom">Custom Requirement</option>
+                    </select>
+</div>
+
+                    <!-- Payment Method -->
+                    <div class="form-group">
+                    <label for="payment_method">Preferred Payment Method</label>
+                    <select id="payment_method" name="payment_method" required>
+                    <option value="">Select Payment Method</option>
+                     <option value="Cash">Cash Purchase</option>
+                     <option value="Installments">Installments</option>
+                    <option value="Bank Financing">Bank Financing</option>
+                    <option value="Mortgage">Mortgage</option>
+    </select>
+</div>
+
+                   <!-- Company Website -->
+                   <div class="form-group">
+                   <label for="company_website">Company Website (Optional)</label>
+                   <input type="url" id="company_website" name="company_website" placeholder="https://www.company.com">
+</div>
+
+                   <!-- LinkedIn -->
+                   <div class="form-group">
+                   <label for="linkedin_url">LinkedIn Profile or Company Page</label>
+                   <input type="url" id="linkedin_url" name="linkedin_url"                          placeholder="https://www.linkedin.com/in/username" required>
+</div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+254 758 361 251" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="property">Preferred Property / Service</label>
+                        <select id="property">
+                            <option value="">Select Portfolio Listing</option>
+                            <option value="juja">Juja Park</option>
+                            <option value="rongai">Rongai Plains</option>
+                            <option value="thika">Thika MTs</option>
+                            <option value="suswa">Suswa Plains</option>
+                            <option value="sahara">Sahara Park</option>
+                            <option value="serena">Serena Place</option>
+                            <option value="safari">Bespoke Tour Guide Package</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="budget">Investment Budget / Travel Range</label>
+                        <select id="budget">
+                            <option value="">Select Financial Range</option>
+                            <option value="tier1">Ksh 2M - Ksh 5M</option>
+                            <option value="tier2">Ksh 5M - Ksh 15M</option>
+                            <option value="tier3">Ksh 15M+</option>
+                        </select>
+                    </div>
+                    
+                   <button type="submit" class="btn btn-gold">Submit Secure Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <a href="#" class="logo">MORNINGSIDE<span>.</span></a>
+                    <p>Setting the gold standard for premium real estate investment portfolios and elite private safaris. We guide discerning clients toward lasting legacy wealth and pristine wilderness discovery.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#properties">Properties Portfolio</a></li>
+                        <li><a href="#tours">Expedition Services</a></li>
+                        <li><a href="#about">About Our Firm</a></li>
+                        <li><a href="#contact">Private Concierge</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h5>Contact Info</h5>
+                    <p><strong>Headquarters:</strong> Juja, Kiambu County, Kenya</p>
+                    <p><strong>Direct Advisory:</strong> +254 (0) 722 000 000</p>
+                    <p><strong>Private Email:</strong> concierge@morningside.com</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Connect With Us</h5>
+                    <div class="footer-socials">
+                        <a href="#" class="social-icon">FB</a>
+                        <a href="#" class="social-icon">X</a>
+                        <a href="#" class="social-icon">IG</a>
+                        <a href="#" class="social-icon">LN</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy;  @2026 MORNINGSIDE PROPERTY & TOUR GUIDE AGENCY. All Institutional Rights Reserved.</p>
+                <p>Powered by MORNINGSIDE PROPERTY & TOUR GUIDE AGENCY</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

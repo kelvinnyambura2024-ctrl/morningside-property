@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journeyhub Tourism Agency</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: url("https://upload.wikimedia.org/wikipedia/commons/6/6b/Serengeti_Savanna.jpg") center/cover fixed;
+    color: white;
+}
+
+/* dark overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: -1;
+}
+
+/* ================= HEADER ================= */
+header {
+    text-align: center;
+    padding: 60px 20px 20px;
+}
+
+header h1 {
+    font-size: 55px;
+    background: linear-gradient(90deg, #fff, gold, #fff);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+}
+
+header p {
+    font-size: 18px;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+/* ================= NAV ================= */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: 0.3s;
+    background: rgba(255,255,255,0.1);
+}
+
+nav a:hover {
+    background: #00eaff;
+    color: black;
+    box-shadow: 0 0 10px #00eaff;
+}
+
+/* ================= INTRO ================= */
+.intro {
+    text-align: center;
+    padding: 40px 10%;
+    line-height: 1.8;
+}
+
+/* ================= GRID ================= */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 40px 10%;
+}
+
+/* ================= CARD ================= */
+.card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card-content h3 {
+    color: gold;
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background: rgba(0,0,0,0.6);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 38px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Journeyhub</h1>
+    <p>Explore Kenya’s Beauty, Wildlife & Adventure</p>
+</header>
+
+<nav>
+    <a href="about.html"target="_blank">About</a>
+    <a href="https://journey-blly.onrender.com/"target="_blank">Culture</a>
+    <a href="https://github.com/Lesliecodes254/Destinations"target="_blank">Destinations</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="https://has262390-commits.github.io/JourneyHub-Travel/"target="_blank">Travel Tips</a>
+    <a href="https://owen-lan.github.io/tours-ken/"target="_blank">Bookings</a>
+    <a href="https://njugunaedward470-hue.github.io/Journey-hub-agency/"target="_blank">Contact</a>
+</nav>
+
+<div class="intro">
+    <h2>Welcome to Journeyhub</h2>
+    <p>
+        Journeyhub is a premium tourism agency dedicated to showcasing the breathtaking beauty of Kenya.
+        From wildlife safaris to coastal beaches, mountain landscapes, rivers, deserts, and rare wildlife experiences,
+        we connect travelers to unforgettable adventures across East Africa.
+    </p>
+</div>
+
+<!-- ================= ATTRACTIONS ================= -->
+
+<div class="grid">
+
+    <div class="card">
+        <img src="image1.jpg">
+        <div class="card-content">
+            <h3>Lion Safari</h3>
+            <p>Experience the king of the jungle in its natural habitat across Kenya’s world-famous savannahs.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="image2.jpg">
+        <div class="card-content">
+            <h3>Beaches</h3>
+            <p>Relax on Kenya’s pristine coastal beaches with white sands and crystal-clear waters.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="image3.jpg">
+        <div class="card-content">
+            <h3>Mountains</h3>
+            <p>Discover the majestic Mount Kenya, offering hiking and breathtaking scenic views.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="image4.jpg">
+        <div class="card-content">
+            <h3>Rivers</h3>
+            <p>Explore peaceful rivers flowing through rich landscapes and wildlife habitats.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="image5.jpg">
+        <div class="card-content">
+            <h3>Deserts</h3>
+            <p>Experience the beauty of vast desert landscapes and golden sand dunes.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="image7.jpg">
+        <div class="card-content">
+            <h3>Cheetah</h3>
+            <p>Witness the fastest land animal in its natural hunting environment.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    Journeyhub Tourism Agency © 2026
+</footer>
+
+</body>
+</html>
